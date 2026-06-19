@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #000000;
+    --black-2: #050203;
+    --red: #ff1a3c;
+    --red-dim: #4a0010;
+    --red-glow: #ff2d4d;
+    --bone: #b8aeac;
+    --bone-dim: #5e5557;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    color: var(--bone);
+    font-family: 'Georgia', 'Times New Roman', serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* ambient texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 8%, rgba(255,26,60,0.08), transparent 38%),
+      radial-gradient(circle at 80% 65%, rgba(255,26,60,0.05), transparent 42%),
+      radial-gradient(ellipse at center, transparent 35%, rgba(0,0,0,0.85) 100%),
+      repeating-linear-gradient(0deg, rgba(255,255,255,0.008) 0px, transparent 1px, transparent 2px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrap {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 56px 24px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+
+  .glyph {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 13px;
+    letter-spacing: 0.5em;
+    color: var(--red);
+    text-shadow: 0 0 8px var(--red-glow), 0 0 20px rgba(255,26,60,0.6);
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+
+  h1 {
+    font-family: 'UnifrakturMaguntia', 'Cinzel', Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(46px, 11vw, 72px);
+    letter-spacing: 0.02em;
+    color: #e8dcda;
+    text-shadow: 0 0 18px rgba(255,26,60,0.55), 0 0 42px rgba(255,26,60,0.35), 0 0 90px rgba(255,26,60,0.15);
+    margin-bottom: 16px;
+    line-height: 1.1;
+  }
+
+  .subhead {
+    color: var(--bone-dim);
+    font-size: 15px;
+    letter-spacing: 0.05em;
+    font-style: italic;
+  }
+
+  /* divider — carved pillar motif */
+  .divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 48px 0;
+    opacity: 0.85;
+  }
+  .divider .line {
+    height: 1px;
+    width: 70px;
+    background: linear-gradient(90deg, transparent, var(--red-dim), transparent);
+  }
+  .divider .mark {
+    width: 9px;
+    height: 9px;
+    border: 1px solid var(--red);
+    transform: rotate(45deg);
+    box-shadow: 0 0 10px rgba(255,26,60,0.6);
+  }
+
+  /* SECTION LABEL */
+  .label {
+    font-family: 'Cinzel', Georgia, serif;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--red);
+    text-shadow: 0 0 6px rgba(255,26,60,0.6);
+    margin-bottom: 18px;
+  }
+
+  section { margin-bottom: 56px; }
+
+  /* LINK CARDS */
+  .card {
+    display: block;
+    background: linear-gradient(180deg, rgba(255,26,60,0.025), rgba(0,0,0,0.4));
+    border: 1px solid rgba(255,26,60,0.2);
+    border-radius: 2px;
+    padding: 22px 24px;
+    text-decoration: none;
+    color: var(--bone);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+    margin-bottom: 14px;
+    position: relative;
+  }
+  .card:hover, .card:active {
+    border-color: var(--red);
+    box-shadow: 0 0 28px rgba(255,26,60,0.45), inset 0 0 30px rgba(255,26,60,0.08);
+    transform: translateY(-2px);
+  }
+  .card-title {
+    font-size: 18px;
+    letter-spacing: 0.02em;
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+  .card-sub {
+    font-family: -apple-system, sans-serif;
+    font-size: 13px;
+    color: var(--bone-dim);
+    letter-spacing: 0.01em;
+  }
+  .card-arrow {
+    position: absolute;
+    right: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--red);
+    font-size: 18px;
+    text-shadow: 0 0 8px rgba(255,26,60,0.7);
+  }
+
+  /* VIDEO EMBED */
+  .video-frame {
+    position: relative;
+    border: 1px solid rgba(255,26,60,0.3);
+    border-radius: 2px;
+    overflow: hidden;
+    box-shadow: 0 0 30px rgba(255,26,60,0.18);
+    aspect-ratio: 16/9;
+    background: #000;
+  }
+  .video-frame iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+  .video-caption {
+    font-family: -apple-system, sans-serif;
+    font-size: 12.5px;
+    color: var(--bone-dim);
+    margin-top: 10px;
+    letter-spacing: 0.02em;
+  }
+
+  /* LIST ITEMS - places */
+  .place-group { margin-bottom: 28px; }
+  .place-group-title {
+    font-family: -apple-system, sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--bone-dim);
+    margin-bottom: 12px;
+    padding-left: 2px;
+  }
+  .place {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 11px 4px;
+    border-bottom: 1px solid rgba(255,26,60,0.12);
+    font-family: -apple-system, sans-serif;
+  }
+  .place:last-child { border-bottom: none; }
+  .place-name {
+    font-size: 15px;
+    color: var(--bone);
+  }
+  .place-meta {
+    font-size: 12px;
+    color: var(--red);
+    text-shadow: 0 0 6px rgba(255,26,60,0.5);
+    white-space: nowrap;
+    margin-left: 12px;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 64px;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: #4a3f42;
+    text-transform: uppercase;
+  }
+  /* WIFI CARD */
+  .wifi-card {
+    background: linear-gradient(180deg, rgba(255,26,60,0.04), rgba(0,0,0,0.5));
+    border: 1px solid rgba(255,26,60,0.3);
+    border-radius: 2px;
+    padding: 24px;
+    box-shadow: 0 0 26px rgba(255,26,60,0.15);
+  }
+  .wifi-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255,26,60,0.15);
+  }
+  .wifi-row:last-child { border-bottom: none; }
+  .wifi-field {
+    font-family: -apple-system, sans-serif;
+  }
+  .wifi-field-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--bone-dim);
+    margin-bottom: 5px;
+  }
+  .wifi-field-value {
+    font-size: 17px;
+    color: var(--bone);
+    letter-spacing: 0.02em;
+  }
+  .copy-btn {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--red);
+    background: transparent;
+    border: 1px solid rgba(255,26,60,0.4);
+    border-radius: 2px;
+    padding: 8px 14px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-left: 16px;
+  }
+  .copy-btn:hover {
+    background: rgba(255,26,60,0.12);
+    box-shadow: 0 0 12px rgba(255,26,60,0.4);
+  }
+  .copy-btn.copied {
+    color: #e8dcda;
+    border-color: var(--bone-dim);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="glyph">⚷ enter ⚷</div>
+    <h1>Welcome</h1>
+    <div class="subhead">make yourself at home</div>
+  </div>
+
+  <section>
+    <div class="label">WiFi</div>
+    <div class="wifi-card">
+      <div class="wifi-row">
+        <div class="wifi-field">
+          <div class="wifi-field-label">Network</div>
+          <div class="wifi-field-value" id="wifi-name">Goebeklitepe</div>
+        </div>
+        <button class="copy-btn" onclick="copyField('wifi-name', this)">Copy</button>
+      </div>
+      <div class="wifi-row">
+        <div class="wifi-field">
+          <div class="wifi-field-label">Password</div>
+          <div class="wifi-field-value" id="wifi-pass">Stardrac182!</div>
+        </div>
+        <button class="copy-btn" onclick="copyField('wifi-pass', this)">Copy</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"><div class="line"></div><div class="mark"></div><div class="line"></div></div>
+
+  <section>
+    <div class="label">Find Us Online</div>
+    <a class="card" href="https://www.wpglassco.com" target="_blank">
+      <div class="card-title">WPGlassCo.com</div>
+      <div class="card-sub">our website</div>
+      <div class="card-arrow">→</div>
+    </a>
+  </section>
+
+  <section>
+    <div class="label">While You're Here</div>
+    <div class="video-frame">
+      <iframe src="https://www.youtube.com/embed/iSG1MsQSo_A" title="Göbekli Tepe: The Dawn of Civilization" allowfullscreen></iframe>
+    </div>
+    <div class="video-caption">Göbekli Tepe — The Dawn of Civilization. 11,000 years old. Older than the wheel, older than writing, older than the pyramids.</div>
+  </section>
+
+  <section>
+    <div class="label">Nearby</div>
+
+    <div class="place-group">
+      <div class="place-group-title">Eat &amp; Drink</div>
+      <div class="place"><span class="place-name">Hoka Hoka Fuku — Japanese</span><span class="place-meta">4.9★</span></div>
+      <div class="place"><span class="place-name">Hai — Chinese / Ramen</span><span class="place-meta">4.8★</span></div>
+      <div class="place"><span class="place-name">ZOJAH Burger</span><span class="place-meta">4.6★</span></div>
+      <div class="place"><span class="place-name">Selda Mediterranean Kitchen &amp; Bar</span><span class="place-meta">4.9★</span></div>
+      <div class="place"><span class="place-name">Alamo Biscuit Co. &amp; Panaderia</span><span class="place-meta">brunch</span></div>
+      <div class="place"><span class="place-name">The Magnolia Pancake Haus</span><span class="place-meta">brunch</span></div>
+    </div>
+
+    <div class="place-group">
+      <div class="place-group-title">Coffee</div>
+      <div class="place"><span class="place-name">Early Bird Coffee</span><span class="place-meta">4.9★</span></div>
+      <div class="place"><span class="place-name">Archies Coffee Lounge</span><span class="place-meta">4.6★</span></div>
+      <div class="place"><span class="place-name">Haraz Coffee House</span><span class="place-meta">4.7★</span></div>
+    </div>
+
+    <div class="place-group">
+      <div class="place-group-title">Groceries</div>
+      <div class="place"><span class="place-name">H-E-B — Babcock Rd</span><span class="place-meta">closest</span></div>
+      <div class="place"><span class="place-name">Trader Joe's — I-10</span><span class="place-meta">4.7★</span></div>
+    </div>
+
+    <div class="place-group">
+      <div class="place-group-title">Liquor</div>
+      <div class="place"><span class="place-name">8 Liquor — Babcock Rd</span><span class="place-meta">4.9★</span></div>
+      <div class="place"><span class="place-name">Total Wine &amp; More — Loop 410</span><span class="place-meta">4.7★</span></div>
+      <div class="place"><span class="place-name">Beer N' All Drive-Thru Margaritas</span><span class="place-meta">4.5★</span></div>
+    </div>
+
+    <div class="place-group">
+      <div class="place-group-title">Smoke &amp; Hemp Shops</div>
+      <div class="place"><span class="place-name">SMOKE LAND &amp; Vape — Huebner Rd</span><span class="place-meta">4.9★</span></div>
+      <div class="place"><span class="place-name">Alamo Bud Co — Bandera Rd</span><span class="place-meta">hemp</span></div>
+      <div class="place"><span class="place-name">Smoke &amp; Eve — Babcock Rd</span><span class="place-meta">24hr</span></div>
+    </div>
+
+    <div class="place-group">
+      <div class="place-group-title">Parks</div>
+      <div class="place"><span class="place-name">Denman Estate Park</span><span class="place-meta">4.6★</span></div>
+      <div class="place"><span class="place-name">Orsinger Park</span><span class="place-meta">4.6★</span></div>
+      <div class="place"><span class="place-name">San Pedro Springs Park</span><span class="place-meta">4.4★</span></div>
+    </div>
+
+    <div class="place-group">
+      <div class="place-group-title">Cemeteries</div>
+      <div class="place"><span class="place-name">Locke Hill Cemetery — Fredericksburg Rd</span><span class="place-meta">historic</span></div>
+      <div class="place"><span class="place-name">Mission Lockehill Cemetery — I-10</span><span class="place-meta">nearby</span></div>
+    </div>
+  </section>
+
+  <div class="divider"><div class="line"></div><div class="mark"></div><div class="line"></div></div>
+
+  <footer>stay as long as you like</footer>
+
+</div>
+<script>
+  function copyField(id, btn) {
+    const text = document.getElementById(id).textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      const original = btn.textContent;
+      btn.textContent = 'Copied';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.textContent = original;
+        btn.classList.remove('copied');
+      }, 1500);
+    });
+  }
+</script>
+</body>
+</html>
